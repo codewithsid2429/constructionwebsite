@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our portfolio of completed and ongoing construction projects. Dynamic Construction delivers quality across residential, commercial, and industrial sectors.">
+    <title>Our Projects - Dynamic Construction and Production Pvt. Ltd.</title>
+    
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Dynamic Construction</h1>
+                    <p>Effectiveness, Productivity, and Excellence</p>
+                </div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Our Projects</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Showcasing Excellence in Every Build</p>
+            <div class="breadcrumb" data-aos="fade-up" data-aos-delay="200">
+                <a href="index.html">Home</a> <span>/</span> <span>Projects</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Filters -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Portfolio</h2>
+                <div class="section-divider"></div>
+                <p>Explore Our Successfully Delivered Projects</p>
+            </div>
+            
+            <div class="project-filters" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="ongoing">Ongoing</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project 1 -->
+                <div class="project-card" data-status="completed" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <img src="assets/images/projects/residential-complex.jpg" alt="Residential Complex">
+                        <span class="project-status status-completed">Completed</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Residential Complex - Phase 1</h3>
+                        <p>Modern residential complex featuring 50+ units with contemporary design, green spaces, and modern amenities including parking, security, and recreational facilities.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur, UP</span>
+                            <span><i class="fas fa-calendar"></i> Completed 2024</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-building"></i> Residential</span>
+                            <span><i class="fas fa-ruler-combined"></i> 25,000 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" data-status="ongoing" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image">
+                        <img src="assets/images/projects/highway.jpg" alt="Highway Expansion">
+                        <span class="project-status status-ongoing">Ongoing</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Highway Expansion Project</h3>
+                        <p>Major highway expansion including drainage systems, road infrastructure improvements, and modern traffic management systems for enhanced connectivity.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur District</span>
+                            <span><i class="fas fa-calendar"></i> Est. Completion 2025</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-road"></i> Infrastructure</span>
+                            <span><i class="fas fa-ruler-combined"></i> 15 km</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" data-status="completed" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-image">
+                        <img src="assets/images/projects/commercial-complex.jpg" alt="Commercial Complex">
+                        <span class="project-status status-completed">Completed</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Commercial Shopping Complex</h3>
+                        <p>Multi-story shopping complex with modern facilities, ample parking infrastructure, and contemporary design for optimal retail experience.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur City</span>
+                            <span><i class="fas fa-calendar"></i> Completed 2024</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-store"></i> Commercial</span>
+                            <span><i class="fas fa-ruler-combined"></i> 40,000 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card" data-status="completed" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <img src="assets/images/projects/warehouse.jpg" alt="Industrial Warehouse">
+                        <span class="project-status status-completed">Completed</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Industrial Warehouse Facility</h3>
+                        <p>Large-scale warehouse construction with advanced storage systems, loading docks, and logistics infrastructure for efficient operations.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Industrial Area</span>
+                            <span><i class="fas fa-calendar"></i> Completed 2024</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-industry"></i> Industrial</span>
+                            <span><i class="fas fa-ruler-combined"></i> 50,000 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card" data-status="ongoing" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image">
+                        <img src="assets/images/projects/drainage-system.jpg" alt="Drainage System">
+                        <span class="project-status status-ongoing">Ongoing</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Municipal Drainage System</h3>
+                        <p>Comprehensive drainage and sewerage system upgrade for improved waste management, flood control, and environmental compliance.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur Municipality</span>
+                            <span><i class="fas fa-calendar"></i> Est. Completion 2025</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-water"></i> Infrastructure</span>
+                            <span><i class="fas fa-ruler-combined"></i> 8 km network</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card" data-status="completed" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-image">
+                        <img src="assets/images/projects/school-building.jpg" alt="Educational Institute">
+                        <span class="project-status status-completed">Completed</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Educational Institute Building</h3>
+                        <p>Modern educational facility with smart classrooms, laboratories, recreational spaces, and state-of-the-art infrastructure for quality education.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur</span>
+                            <span><i class="fas fa-calendar"></i> Completed 2023</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-school"></i> Educational</span>
+                            <span><i class="fas fa-ruler-combined"></i> 30,000 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="project-card" data-status="completed" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <img src="assets/images/projects/office-building.jpg" alt="Office Complex">
+                        <span class="project-status status-completed">Completed</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Corporate Office Complex</h3>
+                        <p>Premium office spaces with modern architecture, energy-efficient systems, and comprehensive amenities for professional environment.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur City</span>
+                            <span><i class="fas fa-calendar"></i> Completed 2024</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-building"></i> Commercial</span>
+                            <span><i class="fas fa-ruler-combined"></i> 35,000 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="project-card" data-status="ongoing" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image">
+                        <img src="assets/images/projects/residential-phase2.jpg" alt="Residential Phase 2">
+                        <span class="project-status status-ongoing">Ongoing</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Residential Complex - Phase 2</h3>
+                        <p>Expansion of successful Phase 1 with additional 75 residential units, enhanced amenities, and sustainable building practices.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur, UP</span>
+                            <span><i class="fas fa-calendar"></i> Est. Completion 2026</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-home"></i> Residential</span>
+                            <span><i class="fas fa-ruler-combined"></i> 38,000 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9 -->
+                <div class="project-card" data-status="completed" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-image">
+                        <img src="assets/images/projects/bridge-construction.jpg" alt="Bridge Construction">
+                        <span class="project-status status-completed">Completed</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>River Bridge Construction</h3>
+                        <p>Strategic bridge construction enhancing regional connectivity with modern engineering and safety standards for long-term durability.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lalitpur District</span>
+                            <span><i class="fas fa-calendar"></i> Completed 2024</span>
+                        </div>
+                        <div class="project-meta" style="margin-top: 0.5rem; border-top: none; padding-top: 0;">
+                            <span><i class="fas fa-road"></i> Infrastructure</span>
+                            <span><i class="fas fa-ruler-combined"></i> 250 meters</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Stats -->
+    <section class="content-section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Achievements</h2>
+                <div class="section-divider"></div>
+                <p>Numbers That Speak for Themselves</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="stat-number" data-target="50">0</h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3 class="stat-number" data-target="5">0</h3>
+                    <p>Ongoing Projects</p>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3 class="stat-number" data-target="100">0</h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>100%</h3>
+                    <p>Quality Assurance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Process -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Project Process</h2>
+                <div class="section-divider"></div>
+                <p>How We Deliver Excellence</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>1. Planning & Design</h3>
+                    <p>We begin with detailed planning, site analysis, and design consultation to understand your vision and requirements.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>2. Estimation & Approval</h3>
+                    <p>Comprehensive cost estimation, timeline planning, and obtaining necessary approvals before execution.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3>3. Construction</h3>
+                    <p>Execution phase with skilled workforce, quality materials, and strict adherence to safety standards.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>4. Quality Check</h3>
+                    <p>Rigorous quality inspection at every stage ensuring compliance with specifications and standards.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>5. Finishing Touches</h3>
+                    <p>Final finishing work including painting, fixtures, and ensuring every detail meets perfection.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>6. Handover</h3>
+                    <p>Final walkthrough, documentation, and handover with warranty and maintenance support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Want to See Your Project Here?</h2>
+                <p>Let's discuss your construction needs and create something exceptional together.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Start Your Project</a>
+                    <a href="services.html" class="btn btn-secondary">View Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dynamic Construction</h3>
+                <p>Building excellence since 2023. Your trusted partner for all construction needs in Uttar Pradesh.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <a href="services.html">Building Construction</a>
+                <a href="services.html">Road Development</a>
+                <a href="services.html">Drainage Systems</a>
+                <a href="services.html">Industrial Construction</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Lalitpur, Uttar Pradesh</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                <p><i class="fas fa-envelope"></i> info@dynamicconstruction.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Dynamic Construction and Production Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919876543210?text=Hello%20Dynamic%20Construction%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>

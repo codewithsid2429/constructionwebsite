@@ -1,0 +1,158 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "Residential Complex - Phase 1",
+      "description": "Modern residential complex featuring 50+ units with contemporary design, green spaces, and modern amenities including parking, security, and recreational facilities.",
+      "category": "Residential",
+      "status": "completed",
+      "location": "Lalitpur, UP",
+      "completionDate": "2024",
+      "area": "25,000 sq.ft",
+      "image": "assets/images/projects/residential-complex.jpg",
+      "features": [
+        "50+ residential units",
+        "Modern amenities",
+        "Green spaces",
+        "24/7 security",
+        "Parking facilities"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Highway Expansion Project",
+      "description": "Major highway expansion including drainage systems, road infrastructure improvements, and modern traffic management systems for enhanced connectivity.",
+      "category": "Infrastructure",
+      "status": "ongoing",
+      "location": "Lalitpur District",
+      "estimatedCompletion": "2025",
+      "length": "15 km",
+      "image": "assets/images/projects/highway.jpg",
+      "features": [
+        "Highway expansion",
+        "Drainage systems",
+        "Traffic management",
+        "Road improvements"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Commercial Shopping Complex",
+      "description": "Multi-story shopping complex with modern facilities, ample parking infrastructure, and contemporary design for optimal retail experience.",
+      "category": "Commercial",
+      "status": "completed",
+      "location": "Lalitpur City",
+      "completionDate": "2024",
+      "area": "40,000 sq.ft",
+      "image": "assets/images/projects/commercial-complex.jpg",
+      "features": [
+        "Multi-story design",
+        "Modern retail spaces",
+        "Ample parking",
+        "Contemporary architecture"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Industrial Warehouse Facility",
+      "description": "Large-scale warehouse construction with advanced storage systems, loading docks, and logistics infrastructure for efficient operations.",
+      "category": "Industrial",
+      "status": "completed",
+      "location": "Industrial Area",
+      "completionDate": "2024",
+      "area": "50,000 sq.ft",
+      "image": "assets/images/projects/warehouse.jpg",
+      "features": [
+        "Advanced storage systems",
+        "Loading docks",
+        "Logistics infrastructure",
+        "High ceiling design"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Municipal Drainage System",
+      "description": "Comprehensive drainage and sewerage system upgrade for improved waste management, flood control, and environmental compliance.",
+      "category": "Infrastructure",
+      "status": "ongoing",
+      "location": "Lalitpur Municipality",
+      "estimatedCompletion": "2025",
+      "length": "8 km network",
+      "image": "assets/images/projects/drainage-system.jpg",
+      "features": [
+        "Drainage upgrade",
+        "Sewerage network",
+        "Flood control",
+        "Environmental compliance"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Educational Institute Building",
+      "description": "Modern educational facility with smart classrooms, laboratories, recreational spaces, and state-of-the-art infrastructure for quality education.",
+      "category": "Educational",
+      "status": "completed",
+      "location": "Lalitpur",
+      "completionDate": "2023",
+      "area": "30,000 sq.ft",
+      "image": "assets/images/projects/school-building.jpg",
+      "features": [
+        "Smart classrooms",
+        "Science laboratories",
+        "Recreational spaces",
+        "Modern infrastructure"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Corporate Office Complex",
+      "description": "Premium office spaces with modern architecture, energy-efficient systems, and comprehensive amenities for professional environment.",
+      "category": "Commercial",
+      "status": "completed",
+      "location": "Lalitpur City",
+      "completionDate": "2024",
+      "area": "35,000 sq.ft",
+      "image": "assets/images/projects/office-building.jpg",
+      "features": [
+        "Premium office spaces",
+        "Energy-efficient design",
+        "Modern amenities",
+        "Professional environment"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Residential Complex - Phase 2",
+      "description": "Expansion of successful Phase 1 with additional 75 residential units, enhanced amenities, and sustainable building practices.",
+      "category": "Residential",
+      "status": "ongoing",
+      "location": "Lalitpur, UP",
+      "estimatedCompletion": "2026",
+      "area": "38,000 sq.ft",
+      "image": "assets/images/projects/residential-phase2.jpg",
+      "features": [
+        "75 residential units",
+        "Enhanced amenities",
+        "Sustainable practices",
+        "Eco-friendly design"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "River Bridge Construction",
+      "description": "Strategic bridge construction enhancing regional connectivity with modern engineering and safety standards for long-term durability.",
+      "category": "Infrastructure",
+      "status": "completed",
+      "location": "Lalitpur District",
+      "completionDate": "2024",
+      "length": "250 meters",
+      "image": "assets/images/projects/bridge-construction.jpg",
+      "features": [
+        "Modern engineering",
+        "Safety standards",
+        "Regional connectivity",
+        "Durable construction"
+      ]
+    }
+  ]
+}

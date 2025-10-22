@@ -1,0 +1,154 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "title": "Building Construction",
+      "shortDescription": "Expert residential and commercial building construction services with modern techniques and quality materials.",
+      "fullDescription": "We specialize in constructing high-quality residential and commercial buildings that stand the test of time. Our expert team uses modern construction techniques and premium materials to ensure durability, safety, and aesthetic appeal.",
+      "icon": "fa-home",
+      "image": "assets/images/services/building-construction.jpg",
+      "features": [
+        "Residential buildings and housing complexes",
+        "Commercial spaces and office buildings",
+        "Multi-story apartments and condominiums",
+        "Educational institutions and schools",
+        "Healthcare facilities and hospitals",
+        "Architectural design consultation",
+        "Structural engineering services",
+        "Interior finishing and fitouts"
+      ],
+      "benefits": [
+        "High-quality construction",
+        "Modern design and architecture",
+        "Durable materials",
+        "Energy-efficient solutions",
+        "Timely project completion"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Road & Highway Development",
+      "shortDescription": "Professional road construction and highway development services ensuring smooth connectivity.",
+      "fullDescription": "Our road and highway construction services focus on creating durable, safe, and efficient transportation infrastructure. We handle everything from local roads to major highways with precision and expertise.",
+      "icon": "fa-road",
+      "image": "assets/images/services/road-construction.jpg",
+      "features": [
+        "Highway construction and expansion",
+        "Rural and urban road development",
+        "Road resurfacing and rehabilitation",
+        "Bridge construction and repair",
+        "Traffic management systems",
+        "Road marking and signage",
+        "Pavement design and analysis",
+        "Quality control and testing"
+      ],
+      "benefits": [
+        "Durable road infrastructure",
+        "Enhanced connectivity",
+        "Safety compliance",
+        "Long-lasting construction",
+        "Modern traffic solutions"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Drainage & Sewerage",
+      "shortDescription": "Comprehensive drainage and sewerage system installation and maintenance for efficient waste management.",
+      "fullDescription": "We provide comprehensive drainage and sewerage solutions designed to manage water flow efficiently and maintain environmental standards. Our systems are built for longevity and minimal maintenance.",
+      "icon": "fa-water",
+      "image": "assets/images/services/drainage-system.jpg",
+      "features": [
+        "Storm water drainage systems",
+        "Sewerage network installation",
+        "Underground pipeline laying",
+        "Septic tank construction",
+        "Water treatment facilities",
+        "Drainage maintenance and repair",
+        "Flood control systems",
+        "Environmental compliance"
+      ],
+      "benefits": [
+        "Efficient waste management",
+        "Flood prevention",
+        "Environmental protection",
+        "Low maintenance systems",
+        "Regulatory compliance"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Industrial Construction",
+      "shortDescription": "Specialized industrial facility construction including warehouses, factories, and manufacturing plants.",
+      "fullDescription": "Specialized in building industrial facilities that meet stringent safety and operational requirements. We deliver projects that support your business operations efficiently and reliably.",
+      "icon": "fa-industry",
+      "image": "assets/images/services/industrial-construction.jpg",
+      "features": [
+        "Manufacturing plants and factories",
+        "Warehouses and storage facilities",
+        "Production units and assembly lines",
+        "Cold storage facilities",
+        "Processing plants",
+        "Industrial sheds and structures",
+        "Heavy machinery installation support",
+        "Safety compliance and certifications"
+      ],
+      "benefits": [
+        "Industry-specific design",
+        "Safety compliance",
+        "Operational efficiency",
+        "Scalable solutions",
+        "Regulatory adherence"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Renovation & Maintenance",
+      "shortDescription": "Professional renovation and maintenance services to restore and upgrade existing structures.",
+      "fullDescription": "Transform and maintain your existing structures with our professional renovation and maintenance services. We breathe new life into old buildings while ensuring they meet modern standards.",
+      "icon": "fa-tools",
+      "image": "assets/images/services/renovation.jpg",
+      "features": [
+        "Building renovation and remodeling",
+        "Structural repairs and strengthening",
+        "Waterproofing solutions",
+        "Painting and finishing works",
+        "Electrical and plumbing upgrades",
+        "Preventive maintenance programs",
+        "Emergency repair services",
+        "Heritage building restoration"
+      ],
+      "benefits": [
+        "Extended building life",
+        "Improved aesthetics",
+        "Enhanced functionality",
+        "Value addition",
+        "Modernization"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Project Management",
+      "shortDescription": "End-to-end project management services ensuring timely delivery, quality control, and budget adherence.",
+      "fullDescription": "Our comprehensive project management services ensure your construction project is delivered on time, within budget, and to the highest quality standards. We handle every aspect from planning to completion.",
+      "icon": "fa-tasks",
+      "image": "assets/images/services/project-management.jpg",
+      "features": [
+        "Project planning and scheduling",
+        "Budget management and cost control",
+        "Quality assurance and control",
+        "Resource allocation and management",
+        "Vendor and contractor coordination",
+        "Risk assessment and mitigation",
+        "Progress monitoring and reporting",
+        "Site supervision and safety management"
+      ],
+      "benefits": [
+        "On-time delivery",
+        "Budget control",
+        "Quality assurance",
+        "Risk mitigation",
+        "Professional oversight"
+      ]
+    }
+  ]
+}

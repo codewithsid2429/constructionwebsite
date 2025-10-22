@@ -1,0 +1,55 @@
+{
+  "name": "dynamic-construction-website",
+  "version": "1.0.0",
+  "description": "Professional construction company website for Dynamic Construction and Production Pvt. Ltd.",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=8080 --open=index.html",
+    "dev": "live-server --port=3000",
+    "build:css": "postcss css/style.css -o dist/style.min.css",
+    "build:js": "uglifyjs js/main.js js/slider.js js/contact.js -o dist/main.min.js",
+    "optimize-images": "imagemin assets/images/**/* --out-dir=assets/images/optimized",
+    "deploy": "gh-pages -d .",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "construction",
+    "building",
+    "infrastructure",
+    "lalitpur",
+    "uttar-pradesh",
+    "contractor",
+    "architecture"
+  ],
+  "author": "Dynamic Construction and Production Pvt. Ltd.",
+  "license": "PROPRIETARY",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/dynamic-construction-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/dynamic-construction-website/issues"
+  },
+  "homepage": "https://www.dynamicconstruction.com",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "postcss": "^8.4.31",
+    "postcss-cli": "^11.0.0",
+    "autoprefixer": "^10.4.16",
+    "cssnano": "^6.0.1",
+    "uglify-js": "^3.17.4",
+    "imagemin": "^8.0.1",
+    "imagemin-cli": "^7.0.0",
+    "gh-pages": "^6.0.0"
+  },
+  "dependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
