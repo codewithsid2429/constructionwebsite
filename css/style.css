@@ -1,9 +1,8 @@
 /* ===================================
-   Dynamic Construction - Complete Stylesheet
-   Includes: Main Styles + Responsive + Animations
+   Dynamic Construction - Main Stylesheet
    =================================== */
 
-/* ========== ROOT VARIABLES ========== */
+/* Root Variables */
 :root {
     --primary-blue: #1e40af;
     --secondary-blue: #3b82f6;
@@ -16,12 +15,11 @@
     --warning-orange: #f59e0b;
 }
 
-/* ========== RESET & BASE STYLES ========== */
+/* Reset & Base Styles */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 body {
@@ -48,7 +46,7 @@ a {
     padding: 0 5%;
 }
 
-/* ========== TYPOGRAPHY ========== */
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
@@ -68,7 +66,7 @@ p {
     line-height: 1.8;
 }
 
-/* ========== HEADER & NAVIGATION ========== */
+/* Header & Navigation */
 header {
     background: var(--white);
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -164,7 +162,7 @@ nav {
     color: var(--primary-blue);
 }
 
-/* ========== HERO SECTION ========== */
+/* Hero Section */
 .hero {
     background: linear-gradient(135deg, rgba(30, 64, 175, 0.95), rgba(59, 130, 246, 0.9)), 
                 url('../assets/images/hero-banner.jpg');
@@ -208,7 +206,7 @@ nav {
     color: white;
 }
 
-/* ========== BUTTONS ========== */
+/* Buttons */
 .btn {
     padding: 1rem 2.5rem;
     border: none;
@@ -248,7 +246,7 @@ nav {
     flex-wrap: wrap;
 }
 
-/* ========== SECTIONS ========== */
+/* Sections */
 section {
     padding: 5rem 0;
 }
@@ -281,7 +279,7 @@ section {
     text-align: center;
 }
 
-/* ========== QUICK STATS ========== */
+/* Quick Stats Section */
 .quick-stats {
     background: var(--light-grey);
     padding: 4rem 0;
@@ -331,7 +329,7 @@ section {
     font-weight: 500;
 }
 
-/* ========== ABOUT PREVIEW ========== */
+/* About Preview Section */
 .about-preview {
     padding: 5rem 0;
 }
@@ -376,7 +374,7 @@ section {
     margin-right: 0.5rem;
 }
 
-/* ========== SERVICES ========== */
+/* Services Section */
 .services-preview {
     background: var(--light-grey);
     padding: 5rem 0;
@@ -440,7 +438,7 @@ section {
     gap: 1rem;
 }
 
-/* ========== PROJECTS ========== */
+/* Projects Section */
 .featured-projects {
     padding: 5rem 0;
 }
@@ -469,6 +467,12 @@ section {
     height: 250px;
     position: relative;
     overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4rem;
 }
 
 .project-image img {
@@ -532,7 +536,7 @@ section {
     gap: 0.3rem;
 }
 
-/* ========== TESTIMONIALS ========== */
+/* Testimonials Section */
 .testimonials {
     background: var(--light-grey);
     padding: 5rem 0;
@@ -629,7 +633,7 @@ section {
 .dot {
     width: 12px;
     height: 12px;
-    background: var(--light-grey);
+    background: #ddd;
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -646,7 +650,7 @@ section {
     border-color: var(--primary-blue);
 }
 
-/* ========== CTA SECTION ========== */
+/* CTA Section */
 .cta-section {
     background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
     color: white;
@@ -666,7 +670,7 @@ section {
     color: rgba(255,255,255,0.9);
 }
 
-/* ========== FOOTER ========== */
+/* Footer */
 footer {
     background: var(--dark-grey);
     color: white;
@@ -727,7 +731,7 @@ footer {
     color: rgba(255,255,255,0.6);
 }
 
-/* ========== WHATSAPP FLOAT ========== */
+/* WhatsApp Float Button */
 .whatsapp-float {
     position: fixed;
     width: 60px;
@@ -752,13 +756,11 @@ footer {
     box-shadow: 0 8px 30px rgba(0,0,0,0.4);
 }
 
-/* ========== CONTACT FORM ========== */
+/* Contact Form Styles */
 .contact-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 .contact-info {
@@ -855,7 +857,7 @@ footer {
     border: none;
 }
 
-/* ========== PAGE SPECIFIC ========== */
+/* Page Specific Styles */
 .page-header {
     background: linear-gradient(135deg, rgba(30, 64, 175, 0.95), rgba(59, 130, 246, 0.9)), 
                 url('../assets/images/hero-banner.jpg');
@@ -895,6 +897,7 @@ footer {
     opacity: 0.8;
 }
 
+/* Content Sections */
 .content-section {
     padding: 5rem 0;
 }
@@ -910,6 +913,12 @@ footer {
     width: 100%;
     border-radius: 15px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.content-text h3 {
+    font-size: 2rem;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
 }
 
 .mission-vision-grid {
@@ -954,7 +963,7 @@ footer {
     margin-right: 0.5rem;
 }
 
-/* ========== TEAM ========== */
+/* Team Grid */
 .team-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1009,7 +1018,7 @@ footer {
     line-height: 1.6;
 }
 
-/* ========== PROJECT FILTERS ========== */
+/* Project Filters */
 .project-filters {
     display: flex;
     justify-content: center;
@@ -1027,6 +1036,7 @@ footer {
     cursor: pointer;
     font-weight: 600;
     transition: all 0.3s ease;
+    font-family: inherit;
 }
 
 .filter-btn.active,
@@ -1035,18 +1045,25 @@ footer {
     color: white;
 }
 
-/* ========== SERVICE DETAIL ========== */
+/* Service Detail Page */
 .service-detail {
     background: white;
     padding: 2rem;
     border-radius: 15px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    margin-bottom: 2rem;
+}
+
+.service-detail h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .service-detail h3 {
     color: var(--primary-blue);
-    margin-bottom: 1rem;
+    margin: 1.5rem 0 1rem;
 }
 
 .service-detail ul {
@@ -1067,53 +1084,17 @@ footer {
     margin-top: 0.2rem;
 }
 
-/* ========== UTILITY CLASSES ========== */
+/* Utility Classes */
 .mt-1 { margin-top: 1rem; }
 .mt-2 { margin-top: 2rem; }
 .mt-3 { margin-top: 3rem; }
 .mb-1 { margin-bottom: 1rem; }
 .mb-2 { margin-bottom: 2rem; }
 .mb-3 { margin-bottom: 3rem; }
+
 .bg-light { background: var(--light-grey); }
 .bg-white { background: var(--white); }
+
 .text-primary { color: var(--primary-blue); }
 .text-success { color: var(--success-green); }
 .text-warning { color: var(--warning-orange); }
-
-/* ========== ANIMATIONS ========== */
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }  }
