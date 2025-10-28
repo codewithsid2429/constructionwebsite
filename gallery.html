@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View our construction project photo gallery. Browse through residential, commercial, and industrial construction projects by Dynamic Construction.">
+    <title>Photo Gallery - Dynamic Construction and Production Pvt. Ltd.</title>
+    
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <style>
+        /* Gallery Specific Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 300px;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay .category-badge {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-info {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .lightbox-info h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lightbox-info p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 0.3rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* Filter Buttons */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-filter-btn {
+            padding: 0.8rem 2rem;
+            background: white;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .gallery-filter-btn.active,
+        .gallery-filter-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Counter */
+        .gallery-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Dynamic Construction</h1>
+                    <p>Effectiveness, Productivity, and Excellence</p>
+                </div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Photo Gallery</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Our Construction Work in Pictures</p>
+            <div class="breadcrumb" data-aos="fade-up" data-aos-delay="200">
+                <a href="index.html">Home</a> <span>/</span> <span>Gallery</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Work Gallery</h2>
+                <div class="section-divider"></div>
+                <p>Browse through our completed construction projects</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="gallery-filters" data-aos="fade-up" data-aos-delay="100">
+                <button class="gallery-filter-btn active" data-category="all">All Photos</button>
+                <button class="gallery-filter-btn" data-category="residential">Residential</button>
+                <button class="gallery-filter-btn" data-category="commercial">Commercial</button>
+                <button class="gallery-filter-btn" data-category="industrial">Industrial</button>
+                <button class="gallery-filter-btn" data-category="infrastructure">Infrastructure</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" data-category="residential" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="assets\images\gallery\pic1.jpg" alt="Residential Complex" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Modern Residential Complex</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur, UP</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Residential</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" data-category="commercial" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets\images\gallery\pic2.jpg" alt="Shopping Complex" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Shopping Complex</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur City</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Commercial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" data-category="infrastructure" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets\images\gallery\pic3.jpg" alt="Highway Construction" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Highway Expansion</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur District</p>
+                        <p><i class="fas fa-calendar"></i> Ongoing 2025</p>
+                        <span class="category-badge">Infrastructure</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" data-category="industrial" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="assets\images\gallery\pic4.jpg" alt="Warehouse Facility" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Industrial Warehouse</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Industrial Area</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Industrial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item" data-category="residential" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets\images\gallery\pic5.jpg" alt="Apartment Building" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Luxury Apartments</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2023</p>
+                        <span class="category-badge">Residential</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item" data-category="commercial" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets\images\gallery\pic6.jpg" alt="Office Building" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Corporate Office</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur City</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Commercial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item" data-category="infrastructure" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="assets\images\gallery\pic7.jpg" alt="Bridge Construction" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>River Bridge</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur District</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Infrastructure</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item" data-category="residential" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets\images\gallery\pic8.jpg" alt="Villa Construction" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Premium Villas</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur</p>
+                        <p><i class="fas fa-calendar"></i> Ongoing 2025</p>
+                        <span class="category-badge">Residential</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 9 -->
+                <div class="gallery-item" data-category="industrial" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets\images\gallery\pic9.jpg" alt="Factory Building" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Manufacturing Plant</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Industrial Zone</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2023</p>
+                        <span class="category-badge">Industrial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 10 -->
+                <div class="gallery-item" data-category="commercial" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="assets\images\gallery\pic10.jpg" alt="Shopping Mall" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Shopping Mall</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur City</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Commercial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 11 -->
+                <div class="gallery-item" data-category="infrastructure" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets\images\gallery\pic11.jpg" alt="Drainage System" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Drainage System</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur Municipality</p>
+                        <p><i class="fas fa-calendar"></i> Ongoing 2025</p>
+                        <span class="category-badge">Infrastructure</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 12 -->
+                <div class="gallery-item" data-category="residential" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets\images\gallery\pic12.jpg" alt="Housing Project" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Housing Colony</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Residential</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 13 -->
+                <div class="gallery-item" data-category="commercial" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets\images\gallery\pic13.jpg" alt="Shopping Complex" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Shopping Complex</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur City</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Commercial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 14 -->
+                <div class="gallery-item" data-category="infrastructure" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets\images\gallery\pic14.jpg" alt="Highway Construction" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Highway Expansion</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur District</p>
+                        <p><i class="fas fa-calendar"></i> Ongoing 2025</p>
+                        <span class="category-badge">Infrastructure</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 15 -->
+                <div class="gallery-item" data-category="industrial" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="assets\images\gallery\pic15.jpg" alt="Warehouse Facility" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Industrial Warehouse</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Industrial Area</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Industrial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 16 -->
+                <div class="gallery-item" data-category="residential" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets\images\gallery\pic16.jpg" alt="Apartment Building" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Luxury Apartments</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2023</p>
+                        <span class="category-badge">Residential</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 17 -->
+                <div class="gallery-item" data-category="commercial" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets\images\gallery\pic17.jpg" alt="Office Building" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>Corporate Office</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur City</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Commercial</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 18 -->
+                <div class="gallery-item" data-category="infrastructure" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="assets\images\gallery\pic18.jpg" alt="Bridge Construction" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3>River Bridge</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Lalitpur District</p>
+                        <p><i class="fas fa-calendar"></i> Completed 2024</p>
+                        <span class="category-badge">Infrastructure</span>
+                    </div>
+                </div>
+
+                
+
+                
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-image" id="lightboxImage">
+            <div class="lightbox-info" id="lightboxInfo">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxLocation"></p>
+                <p id="lightboxDate"></p>
+            </div>
+        </div>
+        <div class="gallery-counter" id="galleryCounter"></div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Want to See Your Project Here?</h2>
+                <p>Let's work together to create amazing construction projects.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Start Your Project</a>
+                    <a href="projects.html" class="btn btn-secondary">View All Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dynamic Construction</h3>
+                <p>Building excellence since 2023. Your trusted partner for all construction needs in Uttar Pradesh.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <a href="services.html">Building Construction</a>
+                <a href="services.html">Road Development</a>
+                <a href="services.html">Drainage Systems</a>
+                <a href="services.html">Industrial Construction</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Lalitpur, Uttar Pradesh</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                <p><i class="fas fa-envelope"></i> info@dynamicconstruction.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Dynamic Construction and Production Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919876543210?text=Hello%20Dynamic%20Construction%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Gallery functionality
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxLocation = document.getElementById('lightboxLocation');
+        const lightboxDate = document.getElementById('lightboxDate');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const galleryCounter = document.getElementById('galleryCounter');
+        
+        let currentIndex = 0;
+        let visibleItems = Array.from(galleryItems);
+
+        // Open lightbox
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentIndex = visibleItems.indexOf(item);
+                openLightbox(item);
+            });
+        });
+
+        function openLightbox(item) {
+            const img = item.querySelector('.gallery-image');
+            const overlay = item.querySelector('.gallery-overlay');
+            const title = overlay.querySelector('h3').textContent;
+            const location = overlay.querySelectorAll('p')[0].textContent;
+            const date = overlay.querySelectorAll('p')[1].textContent;
+
+            lightboxImage.src = img.src;
+            lightboxImage.alt = img.alt;
+            lightboxTitle.textContent = title;
+            lightboxLocation.innerHTML = location;
+            lightboxDate.innerHTML = date;
+            updateCounter();
+
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateCounter() {
+            galleryCounter.textContent = `${currentIndex + 1} / ${visibleItems.length}`;
+        }
+
+        // Close lightbox
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Navigation
+        lightboxPrev.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+            openLightbox(visibleItems[currentIndex]);
+        });
+
+        lightboxNext.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % visibleItems.length;
+            openLightbox(visibleItems[currentIndex]);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxPrev.click();
+            if (e.key === 'ArrowRight') lightboxNext.click();
+        });
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.gallery-filter-btn');
+        const galleryGrid = document.getElementById('galleryGrid');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                // Filter items
+                galleryItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    
+                    if (category === 'all' || itemCategory === category) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+
+                // Update visible items for lightbox navigation
+                setTimeout(() => {
+                    visibleItems = Array.from(galleryItems).filter(item => 
+                        item.style.display !== 'none'
+                    );
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
